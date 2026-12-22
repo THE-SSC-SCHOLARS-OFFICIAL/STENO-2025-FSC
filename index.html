@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSC Steno 2025 HUB | THE SSC SCHOLARS OFFICIAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#0a0a0a;--panel-2:#111;--panel-3:#171717;--white:#fff;--text:#f2f2f2;--dim:#9a9a9a;--faint:#5c5c5c;
+  --border:rgba(255,255,255,.12);--border-hover:rgba(255,255,255,.5);--ok:#7fe0ae;--warn:#ffd37a;--acc:#6ea8ff;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 1100px 700px at 50% -10%,rgba(255,255,255,.06),transparent 60%)}
+::selection{background:#fff;color:#000}
+a{color:inherit;text-decoration:none}
+#app{position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column}
+#topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px clamp(16px,4vw,44px);border-bottom:1px solid var(--border);background:rgba(0,0,0,.72);backdrop-filter:blur(14px);position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:11px;user-select:none}
+.brand-mark{width:26px;height:26px;border:1.5px solid #fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 13px 'Space Grotesk'}
+.brand-text{font:700 17px 'Space Grotesk';letter-spacing:1px}.brand-text span{color:var(--faint)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.chip-btn{font:500 11.5px 'JetBrains Mono',monospace;letter-spacing:1.5px;color:var(--dim);background:transparent;border:1px solid var(--border);padding:10px 16px;border-radius:6px;cursor:pointer;text-transform:uppercase;transition:.2s;display:inline-block}
+.chip-btn:hover{border-color:var(--border-hover);color:#fff;background:rgba(255,255,255,.04)}
+main{flex:1;padding:clamp(20px,4vw,44px) clamp(14px,4vw,28px) 90px;max-width:1100px;width:100%;margin:0 auto}
+.eyebrow{font:400 11px 'JetBrains Mono',monospace;color:var(--faint);letter-spacing:3.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--faint)}
+h1{font:700 clamp(28px,5vw,44px) 'Space Grotesk';letter-spacing:-1px;line-height:1.1}h1 .dim{color:var(--faint)}
+.sub{color:var(--dim);font-size:14.5px;margin-top:14px;max-width:640px;line-height:1.65}
+.stats{display:flex;gap:1px;margin-top:22px;background:var(--border);border:1px solid var(--border);max-width:520px}
+.stats div{flex:1;background:var(--panel);padding:11px 8px;text-align:center}.stats b{display:block;font:600 16px 'JetBrains Mono';color:#fff}.stats span{font-size:9px;color:var(--faint);letter-spacing:1.5px;text-transform:uppercase}
+
+/* search */
+.search{position:relative;margin-top:30px}
+.search input{width:100%;background:var(--panel);border:1px solid var(--border);color:#fff;padding:16px 18px 16px 48px;border-radius:10px;font:500 15.5px 'Inter';outline:none;transition:.2s}
+.search input:focus{border-color:var(--border-hover);background:var(--panel-2)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--dim);fill:none;stroke-width:2}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#0d0d0d;border:1px solid var(--border-hover);border-radius:10px;z-index:20;max-height:420px;overflow:auto;display:none;box-shadow:0 18px 50px rgba(0,0,0,.7)}
+.sugg.open{display:block}
+.sugg button{display:flex;width:100%;gap:12px;align-items:center;justify-content:space-between;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text);padding:12px 16px;cursor:pointer;font:500 14px 'Inter'}
+.sugg button:last-child{border-bottom:0}
+.sugg button:hover,.sugg button.on{background:var(--panel-3)}
+.sugg small{font:500 10px 'JetBrains Mono';letter-spacing:1.2px;color:var(--faint);text-transform:uppercase;white-space:nowrap}
+.sugg mark{background:rgba(255,211,122,.22);color:#fff;border-radius:2px}
+.sugg .none{padding:16px;color:var(--faint);font-size:13px}
+
+/* dropdown panel */
+.panel{margin-top:26px;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.field label{display:block;font:500 10px 'JetBrains Mono';letter-spacing:2px;color:var(--faint);text-transform:uppercase;margin-bottom:7px}
+.field select{width:100%;appearance:none;-webkit-appearance:none;background:var(--panel-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239a9a9a' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center;color:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 36px 12px 14px;font:500 14px 'Inter';cursor:pointer;outline:none;text-overflow:ellipsis}
+.field select:hover,.field select:focus{border-color:var(--border-hover)}
+.field select option{background:#0a0a0a;color:#eee}
+.field select:disabled{opacity:.4;cursor:not-allowed}
+.rule{margin-top:14px;font:400 10.5px 'JetBrains Mono';letter-spacing:1.2px;color:var(--faint);text-transform:uppercase}
+
+/* list rows */
+.list{margin-top:22px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.list-h{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--border)}
+.list-h b{font:600 16px 'Space Grotesk'}.list-h span{font:400 10.5px 'JetBrains Mono';letter-spacing:1.2px;color:var(--faint);text-transform:uppercase}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--bg);transition:background .15s}
+.row:last-child{border-bottom:0}.row:hover{background:var(--panel-2)}.row.flash{background:rgba(110,168,255,.14)}
+.r-title{font:600 15.5px 'Space Grotesk'}
+.r-meta{font:400 10.5px 'JetBrains Mono';letter-spacing:1px;color:var(--faint);margin-top:5px;text-transform:uppercase}
+.r-status{font:500 11.5px 'JetBrains Mono';margin-top:6px;color:var(--faint)}.r-status.done{color:var(--ok)}.r-status.progress{color:var(--warn)}
+.r-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.go{font:700 11px 'JetBrains Mono';letter-spacing:1.4px;text-transform:uppercase;background:#fff;color:#000;border-radius:6px;padding:10px 16px;white-space:nowrap}
+.go.alt{background:transparent;color:#fff;border:1px solid var(--border)}.go:hover{opacity:.85}
+.att{background:var(--panel-2);color:var(--dim);border:1px solid var(--border);border-radius:6px;padding:9px 8px;font:500 10.5px 'JetBrains Mono';max-width:150px}
+.empty{margin-top:22px;border:1px dashed var(--border-hover);padding:48px 20px;text-align:center}
+.empty b{display:block;font:600 19px 'Space Grotesk'}.empty span{display:block;margin-top:9px;font:400 11px 'JetBrains Mono';letter-spacing:1.4px;text-transform:uppercase;color:var(--faint)}
+@media(max-width:600px){.row{grid-template-columns:1fr}.r-act{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><div class="brand-mark">S</div><div class="brand-text">SSC STENO<span> // 2026 HUB</span></div></div>
+    <div class="nav">
+      <a class="chip-btn" href="saved.html">Saved<span id="savedCount"></span></a>
+      <button class="chip-btn" id="backupBtn" type="button">Backup</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Chapterwise PYQ // Full mocks // Sectionals</div>
+    <h1>SSC Steno 2025 <span class="dim">Practice Hub</span></h1>
+    <p class="sub">Pick a type, subject and chapter, or search a topic. Full mocks are 200 Q: Reasoning 50 and GA 50 (30 min each), English 100 (60 min), marking +1 / -0.25. Chapter tests are +2 / -0.5.</p>
+    <div class="stats" id="stats"></div>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a topic, chapter or mock (e.g. idioms, number series, 06 aug shift 1)">
+      <div class="sugg" id="sugg"></div>
+    </div>
+
+    <div class="panel">
+      <div class="fields">
+        <div class="field"><label for="selType">Test type</label>
+          <select id="selType"><option value="chap">Chapterwise PYQ</option><option value="full">Full Mocks</option><option value="sec">Sectionals (from full mocks)</option></select></div>
+        <div class="field"><label for="selSubject" id="lblSubject">Subject</label><select id="selSubject"></select></div>
+        <div class="field" id="fChapter"><label for="selChapter">Chapter</label><select id="selChapter"></select></div>
+        <div class="field" id="fSub"><label for="selSub">Sub-topic</label><select id="selSub"></select></div>
+        <div class="field" id="fFilter"><label for="selFilter">Show</label>
+          <select id="selFilter"><option value="all">All</option><option value="new">Not attempted</option><option value="prog">In progress</option><option value="done">Attempted</option></select></div>
+      </div>
+      <div class="rule" id="rule"></div>
+    </div>
+
+    <div id="out"></div>
+  </main>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script>
+const H = window.HubCommon, CFG = window.HUB_CONFIG, YEAR = CFG.year;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const mmss = sec => { sec = Math.max(0, Math.round(sec || 0)); return Math.floor(sec/60) + ':' + pad(sec % 60); };
+const SELKEY = 'steno25hub_hub_selection';
+let IDX = null, SEL = { type: 'chap', subject: 'MATH', chapter: '', sub: '', filter: 'all' }, FOCUS = '';
+const SUBJ_NAME = k => (CFG.sections[k] || {}).short || k;
+
+/* ---------- selection state ---------- */
+function loadSel() {
+  try { const o = JSON.parse(localStorage.getItem(SELKEY) || 'null'); if (o) Object.assign(SEL, o); } catch (e) {}
+  const m = location.hash.match(/^#\/?(chap|full|sec)(?:\/([A-Z]+))?/);
+  if (m) { SEL.type = m[1]; if (m[2]) SEL.subject = m[2]; }
+}
+function saveSel() { try { localStorage.setItem(SELKEY, JSON.stringify(SEL)); } catch (e) {} }
+function fill(sel, opts, val) {
+  sel.innerHTML = opts.map(o => `<option value="${esc(o.v)}">${esc(o.t)}</option>`).join('');
+  if (opts.some(o => o.v === val)) sel.value = val; else if (opts.length) sel.value = opts[0].v;
+  return sel.value;
+}
+
+/* ---------- helpers on the manifest ---------- */
+const chapSubjects = () => IDX.chap;
+const subjNode = k => IDX.chap.find(s => s.key === k) || IDX.chap[0];
+const partStatus = p => H.readStatus(YEAR, 'CH', p.c);
+function chapProgress(ch) {
+  let t = 0, d = 0;
+  ch.subs.forEach(sb => sb.parts.forEach(p => { t++; const st = partStatus(p); if (st && st.kind === 'done') d++; }));
+  return { t, d };
+}
+
+/* ---------- controls ---------- */
+function syncControls() {
+  const type = SEL.type;
+  $('selType').value = type;
+  const isChap = type === 'chap', isFull = type === 'full';
+  $('fChapter').style.display = isChap ? '' : 'none';
+  $('fSub').style.display = 'none';
+  $('selSubject').parentElement.style.display = isFull ? 'none' : '';
+  const subs = isChap ? chapSubjects().map(s => ({ v: s.key, t: s.name })) : CFG.subjectOrder.map(k => ({ v: k, t: CFG.sections[k].name }));
+  SEL.subject = fill($('selSubject'), subs, SEL.subject);
+  if (isChap) {
+    const node = subjNode(SEL.subject);
+    const opts = [{ v: '', t: 'All chapters (' + node.chapters.length + ')' }].concat(node.chapters.map(ch => { const p = chapProgress(ch); return { v: ch.name, t: ch.name + '  (' + p.d + '/' + p.t + ' done)' }; }));
+    SEL.chapter = fill($('selChapter'), opts, SEL.chapter);
+    const ch = node.chapters.find(c => c.name === SEL.chapter);
+    if (ch && ch.subs.length > 1) {
+      $('fSub').style.display = '';
+      SEL.sub = fill($('selSub'), [{ v: '', t: 'All sub-topics' }].concat(ch.subs.map(sb => ({ v: sb.name, t: sb.name || 'General' }))), SEL.sub);
+    } else SEL.sub = '';
+  }
+  $('selFilter').value = SEL.filter;
+  saveSel();
+}
+function bind() {
+  $('selType').onchange = e => { SEL.type = e.target.value; SEL.chapter = ''; SEL.sub = ''; FOCUS = ''; refresh(); };
+  $('selSubject').onchange = e => { SEL.subject = e.target.value; SEL.chapter = ''; SEL.sub = ''; FOCUS = ''; refresh(); };
+  $('selChapter').onchange = e => { SEL.chapter = e.target.value; SEL.sub = ''; FOCUS = ''; refresh(); };
+  $('selSub').onchange = e => { SEL.sub = e.target.value; refresh(); };
+  $('selFilter').onchange = e => { SEL.filter = e.target.value; refresh(); };
+}
+
+/* ---------- rows ---------- */
+function testUrl(kind, subj, code, extra) {
+  const base = 'test.html?m=' + kind + (kind === 'sec' ? '&k=' + subj : '') + '&id=' + encodeURIComponent(code);
+  return base + (extra || '');
+}
+function rowHtml(o) {
+  const st = o.st; let stat, cta, extra = '';
+  if (st && st.kind === 'done') { stat = `<div class="r-status done">Scored ${st.score} / ${st.max}</div>`; cta = 'Start new'; extra = '&new=1'; }
+  else if (st && st.kind === 'progress') { stat = `<div class="r-status progress">In progress \u2022 ${esc(o.progLabel(st))} \u2022 ${mmss(st.left)} left</div>`; cta = 'Resume'; }
+  else { stat = '<div class="r-status">Not attempted</div>'; cta = 'Start'; }
+  const atts = H.getAttempts(YEAR, o.subjKey, o.code);
+  const sel = atts.length ? `<select class="att" data-u="${esc(testUrl(o.kind, o.sectionKey, o.code))}" aria-label="Review a past attempt"><option value="">Attempts (${atts.length})</option>${atts.map((a, k) => `<option value="${esc(a.id)}">#${k + 1} \u2013 ${esc(H.fmtAttemptDate(a.at))}</option>`).join('')}</select>` : '';
+  return `<div class="row${FOCUS === o.code ? ' flash' : ''}" id="r-${o.code}">
+    <div><div class="r-title">${esc(o.title)}</div><div class="r-meta">${esc(o.meta)}</div>${stat}</div>
+    <div class="r-act">${sel}<a class="go" href="${testUrl(o.kind, o.sectionKey, o.code, extra)}" target="_blank" rel="noopener">${cta} &rarr;</a></div></div>`;
+}
+const passes = st => SEL.filter === 'all' || (SEL.filter === 'done' ? st && st.kind === 'done' : SEL.filter === 'prog' ? st && st.kind === 'progress' : !(st && st.kind === 'done'));
+function wireAttempts(root) {
+  root.querySelectorAll('select.att').forEach(sel => sel.addEventListener('change', function () {
+    const id = this.value, u = this.dataset.u; this.value = ''; if (!id) return;
+    const url = u + '&attempt=' + encodeURIComponent(id); const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = url;
+  }));
+}
+function listBlock(title, right, rows) {
+  return `<div class="list"><div class="list-h"><b>${esc(title)}</b><span>${esc(right)}</span></div>${rows}</div>`;
+}
+
+/* ---------- views ---------- */
+function renderChap() {
+  const node = subjNode(SEL.subject);
+  const chs = SEL.chapter ? node.chapters.filter(c => c.name === SEL.chapter) : node.chapters;
+  let html = '', shown = 0, parts = 0;
+  chs.forEach(ch => {
+    ch.subs.filter(sb => !SEL.sub || sb.name === SEL.sub).forEach(sb => {
+      const rows = sb.parts.map(p => ({ p, st: partStatus(p) })).filter(r => passes(r.st));
+      if (!rows.length) return;
+      parts += rows.length;
+      const title = ch.name + (sb.name ? ' \u203A ' + sb.name : '');
+      html += listBlock(title, rows.length + ' part' + (rows.length > 1 ? 's' : ''), rows.map(r => {
+        const p = r.p, mins = Math.round(p.sec / 60);
+        return rowHtml({ kind: 'chap', code: p.c, subjKey: 'CH', sectionKey: '', st: r.st, title: (sb.name ? sb.name + ' \u2022 ' : '') + ch.name + '  \u2022  Part ' + p.p,
+          meta: p.n + ' Q \u2022 ' + mins + ' min \u2022 ' + (p.n * (CFG.chapMarks || 2)) + ' marks', progLabel: () => 'Part ' + p.p });
+      }).join(''));
+      shown++;
+    });
+  });
+  $('rule').textContent = SEL.chapter ? '' : node.chapters.length + ' chapters \u2022 pick one above or search';
+  $('out').innerHTML = html || '<div class="empty"><b>Nothing here</b><span>No tests match this selection</span></div>';
+}
+function mockRows(subjKey, kind) {
+  return IDX.mocks.map((t, i) => ({ t, no: i + 1, st: H.readStatus(YEAR, subjKey, t.c) })).filter(r => passes(r.st)).map(r => {
+    const t = r.t, sum = H.summaryOf(t, subjKey);
+    return rowHtml({ kind, code: t.c, subjKey, sectionKey: kind === 'sec' ? subjKey : '', st: r.st, title: t.title + (kind === 'sec' ? ' \u2022 ' + SUBJ_NAME(subjKey) : ''),
+      meta: t.meta + ' \u2022 ' + sum.questions + ' Q \u2022 ' + Math.round(sum.seconds / 60) + ' min \u2022 ' + sum.marks + ' marks',
+      progLabel: st => kind === 'full' ? H.secDef(t.order[st.sec || 0]).short : SUBJ_NAME(subjKey) });
+  }).join('');
+}
+function renderMocks() {
+  const full = SEL.type === 'full', subjKey = full ? 'Full' : SEL.subject;
+  const rows = mockRows(subjKey, full ? 'full' : 'sec');
+  const m0 = IDX.mocks[0] || {}, cs0 = (m0.marking || {}).correct || CFG.defaults.correct;
+  const secQ = (m0.counts || {})[SEL.subject] || 25, secMin = Math.round((((m0.seconds || {})[SEL.subject]) || 900) / 60);
+  const fullQ = Object.values(m0.counts || {}).reduce((a, b) => a + b, 0) || 100;
+  $('rule').textContent = full ? fullQ + ' Q \u2022 ' + (fullQ * cs0) + ' marks \u2022 ' + (m0.order || []).length + ' sections x ' + secMin + ' min (each section locks when submitted)' : secQ + ' Q \u2022 ' + (secQ * cs0) + ' marks \u2022 ' + secMin + ' min \u2022 ' + CFG.sections[SEL.subject].name;
+  $('out').innerHTML = rows ? listBlock(full ? 'Full Mocks' : CFG.sections[SEL.subject].name + ' Sectionals', IDX.mocks.length + ' tests', rows) : '<div class="empty"><b>Nothing here</b><span>No tests match this filter</span></div>';
+}
+function refresh() {
+  if (!IDX) return;
+  syncControls();
+  SEL.type === 'chap' ? renderChap() : renderMocks();
+  wireAttempts($('out'));
+  const f = FOCUS && $('r-' + FOCUS); if (f) f.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  savedCount();
+}
+
+/* ---------- topic search ---------- */
+let ENTRIES = [], SI = -1, CUR = [];
+function buildSearch() {
+  ENTRIES = [];
+  IDX.chap.forEach(s => s.chapters.forEach(ch => {
+    const n = ch.subs.reduce((a, sb) => a + sb.parts.length, 0);
+    ENTRIES.push({ label: ch.name, trail: s.name, kind: 'chap', subject: s.key, chapter: ch.name, sub: '', tag: n + ' parts', hay: (s.name + ' ' + ch.name).toLowerCase() });
+    if (ch.subs.length > 1) ch.subs.forEach(sb => ENTRIES.push({ label: ch.name + ' \u203A ' + (sb.name || 'General'), trail: s.name, kind: 'chap', subject: s.key, chapter: ch.name, sub: sb.name, tag: sb.parts.length + ' parts', hay: (s.name + ' ' + ch.name + ' ' + sb.name).toLowerCase() }));
+  }));
+  IDX.mocks.forEach(t => ENTRIES.push({ label: t.title, trail: 'Full mock', kind: 'full', code: t.c, tag: 'full mock', hay: (t.title + ' ' + t.meta + ' full mock sectional').toLowerCase() }));
+}
+function hl(text, toks) {
+  let h = esc(text);
+  toks.forEach(t => { if (t.length > 1) h = h.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*>)', 'ig'), '<mark>$1</mark>'); });
+  return h;
+}
+function doSearch(v) {
+  const toks = v.toLowerCase().split(/\s+/).filter(Boolean);
+  const box = $('sugg');
+  if (!toks.length) { box.classList.remove('open'); return; }
+  CUR = ENTRIES.filter(e => toks.every(t => e.hay.indexOf(t) !== -1))
+    .sort((a, b) => (a.hay.indexOf(toks[0]) - b.hay.indexOf(toks[0])) || a.label.length - b.label.length).slice(0, 14);
+  SI = CUR.length ? 0 : -1;
+  box.innerHTML = CUR.length ? CUR.map((e, i) => `<button type="button" data-i="${i}" class="${i === 0 ? 'on' : ''}"><span>${hl(e.label, toks)}</span><small>${esc(e.trail)} \u2022 ${esc(e.tag)}</small></button>`).join('')
+    : '<div class="none">No topic found. Try a shorter word.</div>';
+  box.classList.add('open');
+}
+function pickEntry(e) {
+  $('sugg').classList.remove('open'); $('q').value = '';
+  if (e.kind === 'chap') { SEL.type = 'chap'; SEL.subject = e.subject; SEL.chapter = e.chapter; SEL.sub = e.sub; SEL.filter = 'all'; FOCUS = ''; }
+  else { SEL.type = 'full'; SEL.filter = 'all'; FOCUS = e.code; }
+  refresh();
+  if (e.kind === 'chap') $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function bindSearch() {
+  const q = $('q'), box = $('sugg');
+  q.addEventListener('input', () => doSearch(q.value));
+  q.addEventListener('keydown', ev => {
+    if (!box.classList.contains('open')) return;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault(); if (!CUR.length) return; SI = (SI + (ev.key === 'ArrowDown' ? 1 : -1) + CUR.length) % CUR.length;
+      box.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === SI)); box.querySelectorAll('button')[SI].scrollIntoView({ block: 'nearest' });
+    } else if (ev.key === 'Enter') { ev.preventDefault(); if (CUR[SI]) pickEntry(CUR[SI]); }
+    else if (ev.key === 'Escape') box.classList.remove('open');
+  });
+  box.addEventListener('mousedown', ev => { const b = ev.target.closest('button'); if (b) { ev.preventDefault(); pickEntry(CUR[+b.dataset.i]); } });
+  document.addEventListener('click', ev => { if (!ev.target.closest('.search')) box.classList.remove('open'); });
+}
+
+function savedCount() { const n = H.countSaved(), b = $('savedCount'); if (b) b.textContent = n ? ' (' + n + ')' : ''; }
+window.addEventListener('focus', () => { if (IDX) refresh(); });
+window.addEventListener('storage', () => { if (IDX) refresh(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && IDX) refresh(); });
+
+loadSel(); bind(); bindSearch(); savedCount();
+H.loadIndex().then(idx => {
+  IDX = idx;
+  const nPart = idx.chap.reduce((a, s) => a + s.chapters.reduce((b, c) => b + c.subs.reduce((d, sb) => d + sb.parts.length, 0), 0), 0);
+  const nCh = idx.chap.reduce((a, s) => a + s.chapters.length, 0);
+  $('stats').innerHTML = `<div><b>${nCh}</b><span>Chapters</span></div><div><b>${nPart}</b><span>Chapter tests</span></div><div><b>${idx.mocks.length}</b><span>Full mocks</span></div><div><b>${idx.mocks.length * 3}</b><span>Sectionals</span></div>`;
+  buildSearch(); refresh();
+}).catch(e => { const d = H.describeError(e); $('out').innerHTML = `<div class="empty"><b>${esc(d.msg)}</b><span>${esc(d.sub)}</span></div>`; });
+</script>
+<script src="assets/backup.js"></script>
+</body>
+</html>
